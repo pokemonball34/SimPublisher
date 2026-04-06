@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import numpy.typing as npt
@@ -6,9 +6,9 @@ import numpy.typing as npt
 
 @dataclass
 class Mesh:
-    vertex_buf: npt.NDArray = np.array([])
+    vertex_buf: npt.NDArray = field(default_factory=lambda: np.array([], dtype=np.float32))
     # normal_buf: npt.NDArray = np.array([])
-    index_buf: npt.NDArray = np.array([])
+    index_buf: npt.NDArray = field(default_factory=lambda: np.array([], dtype=np.float32))
     uv_buf: npt.NDArray | None = None
 
     def __post_init__(self):
